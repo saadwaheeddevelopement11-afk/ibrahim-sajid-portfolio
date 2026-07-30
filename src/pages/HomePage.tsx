@@ -53,7 +53,7 @@ export function HomePage() {
         <Projects projects={data.projects} />
       </main>
       <footer className="site-footer">
-        <p>Built as a serverless SPA · React · Supabase</p>
+        <p>Ibrahim Sajid · Serverless SPA · React · Supabase</p>
       </footer>
     </div>
   )
