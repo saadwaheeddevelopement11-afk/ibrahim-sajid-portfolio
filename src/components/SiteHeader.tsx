@@ -1,7 +1,11 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
-export function SiteHeader() {
+type SiteHeaderProps = {
+  tone?: 'default' | 'on-dark'
+}
+
+export function SiteHeader({ tone = 'default' }: SiteHeaderProps) {
   const [open, setOpen] = useState(false)
 
   function closeMenu() {
@@ -9,7 +13,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className={`site-header${open ? ' is-open' : ''}`}>
+    <header className={`site-header${open ? ' is-open' : ''}${tone === 'on-dark' ? ' on-dark' : ''}`}>
       <div className="header-bar">
         <Link to="/" className="brand" onClick={closeMenu}>
           Ibrahim Sajid

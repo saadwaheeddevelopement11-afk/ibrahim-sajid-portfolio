@@ -11,50 +11,63 @@ export function HomePage() {
 
   if (loading) {
     return (
-      <div className="page-shell">
-        <SiteHeader />
-        <p className="status-msg">Loading portfolio…</p>
+      <div className="site-frame">
+        <div className="page-shell">
+          <SiteHeader />
+          <p className="status-msg">Loading portfolio…</p>
+        </div>
       </div>
     )
   }
 
   if (error) {
     return (
-      <div className="page-shell">
-        <SiteHeader />
-        <p className="status-msg error">{error}</p>
+      <div className="site-frame">
+        <div className="page-shell">
+          <SiteHeader />
+          <p className="status-msg error">{error}</p>
+        </div>
       </div>
     )
   }
 
   if (!profile) {
     return (
-      <div className="page-shell">
-        <SiteHeader />
-        <p className="status-msg">
-          No profile found. Add one in Supabase or use the admin panel.
-        </p>
+      <div className="site-frame">
+        <div className="page-shell">
+          <SiteHeader />
+          <p className="status-msg">
+            No profile found. Add one in Supabase or use the admin panel.
+          </p>
+        </div>
       </div>
     )
   }
 
   return (
-    <div className="page-shell">
-      <SiteHeader />
-      {usingLocalSeed && (
-        <p className="banner">
-          Preview mode — add Supabase keys in <code>.env</code> to go live.
-        </p>
-      )}
-      <main>
+    <div className="site-frame">
+      <div className="hero-frame">
+        <div className="page-shell hero-shell">
+          <SiteHeader tone="on-dark" />
+          {usingLocalSeed && (
+            <p className="banner">
+              Preview mode — add Supabase keys in <code>.env</code> to go live.
+            </p>
+          )}
+        </div>
         <Hero profile={profile} />
-        <About profile={profile} />
-        <Skills skills={data.skills} />
-        <Projects projects={data.projects} />
-      </main>
-      <footer className="site-footer">
-        <p>Ibrahim Sajid · Serverless SPA · React · Supabase</p>
-      </footer>
+      </div>
+
+      <div className="page-shell content-shell">
+        <main>
+          <About profile={profile} />
+          <Skills skills={data.skills} />
+          <Projects projects={data.projects} />
+        </main>
+        <footer className="site-footer">
+          <p>Ibrahim Sajid · Built with React &amp; Supabase</p>
+        </footer>
+      </div>
     </div>
   )
 }

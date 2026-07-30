@@ -7,7 +7,7 @@ Full-stack portfolio SPA for **Ibrahim Sajid**. Public content loads from Supaba
 - React + TypeScript + Vite
 - React Router (`/`, `/login`, `/admin`)
 - Supabase Auth + PostgreSQL
-- Neo-brutal visual direction (Archivo Black + Space Grotesk)
+- Studio atlas visual direction (Bricolage Grotesque + Figtree, dusk skyline hero)
 
 ## Important: use a NEW Supabase project
 

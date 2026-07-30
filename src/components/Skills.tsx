@@ -10,8 +10,8 @@ export function Skills({ skills }: SkillsProps) {
   return (
     <section id="skills" className="section skills-section">
       <div className="section-head">
-        <p className="section-index">02</p>
-        <h2>Skills</h2>
+        <p className="section-index">Skills</p>
+        <h2>Working stack</h2>
         <p className="section-lead">Languages, frameworks, and tools in active use.</p>
       </div>
 

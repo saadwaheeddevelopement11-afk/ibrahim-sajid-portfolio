@@ -8,9 +8,9 @@ export function Projects({ projects }: ProjectsProps) {
   return (
     <section id="projects" className="section projects-section">
       <div className="section-head">
-        <p className="section-index">03</p>
-        <h2>Projects</h2>
-        <p className="section-lead">Selected work — loaded live from the database.</p>
+        <p className="section-index">Projects</p>
+        <h2>Selected work</h2>
+        <p className="section-lead">Live from Supabase — edit anytime in admin.</p>
       </div>
 
       <div className="projects-list">
