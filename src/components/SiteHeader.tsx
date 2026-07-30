@@ -12,7 +12,7 @@ export function SiteHeader() {
     <header className={`site-header${open ? ' is-open' : ''}`}>
       <div className="header-bar">
         <Link to="/" className="brand" onClick={closeMenu}>
-          Ayesha Sajid
+          Ibrahim Sajid
         </Link>
         <button
           type="button"

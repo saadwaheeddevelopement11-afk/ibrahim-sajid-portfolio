@@ -1,35 +1,36 @@
-# Task 3 — Serverless CMS Portfolio
+# Ibrahim Sajid — Serverless CMS Portfolio
 
-Modern tech portfolio SPA. Public content loads from **Supabase**. A protected `/admin` CMS updates the database — only after login.
+Full-stack portfolio SPA for **Ibrahim Sajid**. Public content loads from Supabase. `/admin` is protected by Supabase Auth.
 
 ## Stack
 
 - React + TypeScript + Vite
 - React Router (`/`, `/login`, `/admin`)
 - Supabase Auth + PostgreSQL
+- Neo-brutal visual direction (Archivo Black + Space Grotesk)
 
-## Setup
+## Important: use a NEW Supabase project
+
+Do **not** reuse Ayesha’s Supabase keys. Create a fresh project for Ibrahim.
+
+## Setup checklist
 
 ### 1. Install
 
 ```bash
+cd "ibrahim-sajid-portfolio"
 npm install
 ```
 
-### 2. Supabase database
+### 2. Supabase
 
-1. Create a project at [supabase.com](https://supabase.com)
+1. Create a new project at [supabase.com](https://supabase.com)
 2. SQL Editor → run `supabase/schema.sql`
-3. Copy Project URL + anon key from **Settings → API**
+3. Authentication → Users → Add user (Auto Confirm ON)
+4. SQL Editor → run `supabase/auth-rls.sql`
+5. Copy Project URL + anon key
 
-### 3. Create admin user (authentication)
-
-1. Supabase → **Authentication → Users → Add user**
-2. Enter your email + password (Auto Confirm User: ON)
-3. SQL Editor → run `supabase/auth-rls.sql`  
-   (public can **read**; only logged-in users can **write**)
-
-### 4. Environment
+### 3. Environment
 
 ```bash
 cp .env.example .env
@@ -40,7 +41,7 @@ VITE_SUPABASE_URL=...
 VITE_SUPABASE_ANON_KEY=...
 ```
 
-### 5. Develop
+### 4. Run locally
 
 ```bash
 npm run dev
@@ -48,23 +49,23 @@ npm run dev
 
 - Public: `/`
 - Login: `/login`
-- Admin (protected): `/admin`
+- Admin: `/admin`
 
-### 6. Deploy (Vercel)
+### 5. Deploy
 
-1. Push to GitHub (never commit `.env`)
-2. Add `VITE_SUPABASE_*` env vars in Vercel
-3. Deploy
+1. New GitHub repo
+2. Push this folder
+3. Import in Vercel
+4. Add the same two env vars
+5. Deploy
 
-## Routes
+## Suggested test accounts (create in Supabase Auth)
 
-| Path | Access |
-|------|--------|
-| `/` | Public portfolio |
-| `/login` | Admin sign-in |
-| `/admin` | Authenticated only |
+| Name | Email example | Notes |
+|------|----------------|-------|
+| Ibrahim Sajid | `ibrahim.sajid@portfolio.dev` | Auto Confirm ON |
+| Instructor / tester | `tester@portfolio.dev` | Optional second account |
 
-## LinkedIn share tip
+## Design note
 
-After deploy, post your live URL with a short caption, e.g.  
-“Built a serverless CMS portfolio with React, Supabase Auth, and a protected admin panel — [your Vercel link]”
+This copy intentionally uses a **neo-brutal** look (thick borders, hard shadows, yellow accent) so it does not match Ayesha’s mint editorial portfolio.

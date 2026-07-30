@@ -1,7 +1,6 @@
 -- ============================================================
--- Task 3: Serverless CMS Portfolio — Supabase schema
--- Run this in Supabase → SQL Editor → New query → Run
--- Then disable RLS on each table (Table Editor → RLS → Off)
+-- Ibrahim Sajid — Serverless CMS Portfolio schema
+-- Run in Supabase → SQL Editor
 -- ============================================================
 
 create table if not exists profiles (
@@ -30,48 +29,45 @@ create table if not exists projects (
   sort_order int not null default 0
 );
 
--- Seed profile (edit after insert if you like)
 insert into profiles (name, title, hook, bio)
 values (
-  'Ayesha Sajid',
-  'Full-Stack Developer',
-  'I build sharp interfaces and serverless systems that feel fast, clear, and intentional.',
-  'I am a software engineer focused on modern React applications, clean state architecture, and cloud-backed products. My work spans dashboards, CMS-driven sites, and full-stack SPAs where design systems and data flow have to stay in sync. I care about readable code, bold UI craft, and shipping work that holds up in production.'
+  'Ibrahim Sajid',
+  'Software Engineer',
+  'I craft reliable products with clean code, bold interfaces, and systems that scale without drama.',
+  'I am a software engineer focused on building practical web applications, APIs, and cloud-connected tools. I enjoy turning messy requirements into clear user flows, strong architecture, and interfaces people actually want to use. My recent work includes React SPAs, serverless backends, and CMS-driven product surfaces.'
 );
 
 insert into skills (name, category, sort_order) values
   ('TypeScript', 'Languages', 1),
   ('JavaScript', 'Languages', 2),
-  ('HTML / CSS', 'Languages', 3),
+  ('Python', 'Languages', 3),
   ('React', 'Frameworks', 4),
-  ('React Router', 'Frameworks', 5),
-  ('Redux Toolkit', 'Frameworks', 6),
-  ('Vite', 'Tools', 7),
-  ('Supabase', 'Tools', 8),
+  ('Node.js', 'Frameworks', 5),
+  ('React Router', 'Frameworks', 6),
+  ('Supabase', 'Tools', 7),
+  ('PostgreSQL', 'Tools', 8),
   ('Git / GitHub', 'Tools', 9),
   ('Vercel', 'Tools', 10);
 
 insert into projects (title, description, tech_stack, github_url, live_url, sort_order) values
   (
-    'GoodFood Dashboard',
-    'A React state-driven restaurant dashboard with live metrics, inventory views, and polished operator UI.',
-    array['React', 'TypeScript', 'Redux Toolkit', 'Recharts'],
+    'Ops Pulse Dashboard',
+    'An operations dashboard with live metrics, filterable tables, and role-aware views for day-to-day team decisions.',
+    array['React', 'TypeScript', 'Recharts', 'Vite'],
     'https://github.com/',
     'https://vercel.com/',
     1
   ),
   (
     'Serverless CMS Portfolio',
-    'A Supabase-backed SPA with a hidden admin route for live content updates — no hardcoded portfolio data.',
+    'A Supabase-backed portfolio SPA with authenticated admin editing and instant public updates.',
     array['React', 'React Router', 'Supabase', 'Vite'],
     'https://github.com/',
     'https://vercel.com/',
     2
   );
 
--- Assignment note (updated):
--- First seed uses open access. After creating an Auth user, run auth-rls.sql
--- so the public can READ but only authenticated users can WRITE.
+-- Temporary open access for first seed. After creating Auth users, run auth-rls.sql.
 alter table profiles disable row level security;
 alter table skills disable row level security;
 alter table projects disable row level security;
