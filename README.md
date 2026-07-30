@@ -68,4 +68,4 @@ npm run dev
 
 ## Design note
 
-This copy intentionally uses a **neo-brutal** look (thick borders, hard shadows, yellow accent) so it does not match Ayesha’s mint editorial portfolio.
+This copy intentionally uses a **terminal / blueprint** look (Sora + IBM Plex Mono, grid paper, terminal-green accents) so it does not match Ayesha’s mint editorial portfolio.
